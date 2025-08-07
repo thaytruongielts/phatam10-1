@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng Tương Tác: Phát Âm Đuôi "-s"</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .lesson-container {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .slide-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+        .interactive-section {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1.5rem;
+            line-height: 1.8;
+        }
+        .option-label {
+            display: block;
+            background-color: #edf2f7;
+            padding: 0.8rem 1.25rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            font-size: 1rem;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+        .option-label:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        .option-input:checked + .option-label {
+            background-color: #63b3ed;
+            color: white;
+            border-color: #4299e1;
+            box-shadow: 0 4px 6px rgba(66, 153, 225, 0.3);
+        }
+        .option-input {
+            display: none;
+        }
+        .button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button:hover:enabled {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .quiz-check-button {
+            background-color: #dc2626;
+            color: white;
+        }
+        .quiz-check-button:hover:enabled {
+            background-color: #b91c1c;
+        }
+        .lesson-nav-button {
+            background-color: #48bb78;
+            color: white;
+        }
+        .lesson-nav-button:hover:enabled {
+            background-color: #38a169;
+        }
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .feedback-correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback-incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .final-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .restart-button {
+            background-color: #f6ad55;
+            color: white;
+            margin-top: 1rem;
+        }
+        .restart-button:hover:enabled {
+            background-color: #ed8936;
+        }
+    </style>
+</head>
+<body>
+    <div class="lesson-container">
+        <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-6">Bài Giảng Tương Tác: Phát Âm Đuôi "-s"</h1>
+
+        <div id="lesson-slides">
+            <!-- Slide 1: Giới thiệu -->
+            <div id="slide-0" class="lesson-slide">
+                <h2 class="slide-title">Slide 1: Giới thiệu</h2>
+                <p class="slide-content">Chào mừng các em đến với bài giảng về cách phát âm đuôi "-s". Đây là một chuyên đề rất quan trọng và thường xuất hiện trong các bài thi tuyển sinh.</p>
+                <p class="slide-content">Phát âm đúng đuôi "-s" giúp các em nói chuẩn hơn và làm bài trắc nghiệm hiệu quả hơn. Hãy cùng tìm hiểu các quy tắc nhé!</p>
+            </div>
+
+            <!-- Slide 2: Quy tắc phát âm /s/ -->
+            <div id="slide-1" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 2: Phát âm là /s/</h2>
+                <div class="interactive-section">
+                    <p class="font-bold text-lg mb-2">Đuôi "-s" được phát âm là /s/ khi từ tận cùng là các phụ âm vô thanh sau:</p>
+                    <p class="text-2xl font-extrabold text-center my-4 text-red-600">/p/, /k/, /f/, /θ/, /t/</p>
+                    <p class="font-bold text-lg mt-4">Ví dụ:</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><u>P</u>roofs /pruːfs/</li>
+                        <li><u>K</u>isses /kɪsɪz/</li>
+                        <li><u>T</u>asks /tɑːsks/</li>
+                        <li><u>F</u>ails /feɪlz/</li>
+                        <li><u>Th</u>inks /θɪŋks/</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 3: Quy tắc phát âm /iz/ -->
+            <div id="slide-2" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 3: Phát âm là /iz/</h2>
+                <div class="interactive-section">
+                    <p class="font-bold text-lg mb-2">Đuôi "-s" được phát âm là /iz/ khi từ tận cùng là các âm sau:</p>
+                    <p class="text-2xl font-extrabold text-center my-4 text-red-600">/s/, /ʃ/, /tʃ/, /z/, /dʒ/, /ks/, /gz/</p>
+                    <p class="font-bold text-lg mt-4">Ví dụ:</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li>Box<u>es</u> /bɒksiz/</li>
+                        <li>Watch<u>es</u> /wɒtʃɪz/</li>
+                        <li>Plac<u>es</u> /pleɪsɪz/</li>
+                        <li>Chang<u>es</u> /tʃeɪndʒɪz/</li>
+                        <li>Bus<u>es</u> /bʌsɪz/</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 4: Quy tắc phát âm /z/ -->
+            <div id="slide-3" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 4: Phát âm là /z/</h2>
+                <div class="interactive-section">
+                    <p class="font-bold text-lg mb-2">Đuôi "-s" được phát âm là /z/ với các trường hợp còn lại:</p>
+                    <p>Khi từ tận cùng là các nguyên âm và phụ âm hữu thanh (trừ các trường hợp trên).</p>
+                    <p class="font-bold text-lg mt-4">Ví dụ:</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li>Dream<u>s</u> /driːmz/</li>
+                        <li>Play<u>s</u> /pleɪz/</li>
+                        <li>Love<u>s</u> /lʌvz/</li>
+                        <li>Day<u>s</u> /deɪz/</li>
+                        <li>Stud<u>ies</u> /ˈstʌdiz/</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 5: Bài tập 1 -->
+            <div id="slide-4" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 5: Bài tập 1</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 1:</p>
+                    <div id="quiz-1-options" class="mb-4">
+                        <input type="radio" name="quiz1" id="q1o1" value="A" class="option-input"><label for="q1o1" class="option-label">A. proof<u>s</u></label>
+                        <input type="radio" name="quiz1" id="q1o2" value="B" class="option-input"><label for="q1o2" class="option-label">B. book<u>s</u></label>
+                        <input type="radio" name="quiz1" id="q1o3" value="C" class="option-input"><label for="q1o3" class="option-label">C. point<u>s</u></label>
+                        <input type="radio" name="quiz1" id="q1o4" value="D" class="option-input"><label for="q1o4" class="option-label">D. day<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="1" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-1"></div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Bài tập 2 -->
+            <div id="slide-5" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 6: Bài tập 2</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 2:</p>
+                    <div id="quiz-2-options" class="mb-4">
+                        <input type="radio" name="quiz2" id="q2o1" value="A" class="option-input"><label for="q2o1" class="option-label">A. ask<u>s</u></label>
+                        <input type="radio" name="quiz2" id="q2o2" value="B" class="option-input"><label for="q2o2" class="option-label">B. breath<u>es</u></label>
+                        <input type="radio" name="quiz2" id="q2o3" value="C" class="option-input"><label for="q2o3" class="option-label">C. hope<u>s</u></label>
+                        <input type="radio" name="quiz2" id="q2o4" value="D" class="option-input"><label for="q2o4" class="option-label">D. hopes</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="2" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-2"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Bài tập 3 -->
+            <div id="slide-6" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 7: Bài tập 3</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 3:</p>
+                    <div id="quiz-3-options" class="mb-4">
+                        <input type="radio" name="quiz3" id="q3o1" value="A" class="option-input"><label for="q3o1" class="option-label">A. see<u>s</u></label>
+                        <input type="radio" name="quiz3" id="q3o2" value="B" class="option-input"><label for="q3o2" class="option-label">B. sport<u>s</u></label>
+                        <input type="radio" name="quiz3" id="q3o3" value="C" class="option-input"><label for="q3o3" class="option-label">C. pool<u>s</u></label>
+                        <input type="radio" name="quiz3" id="q3o4" value="D" class="option-input"><label for="q3o4" class="option-label">D. train<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="3" data-answer="A">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-3"></div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Bài tập 4 -->
+            <div id="slide-7" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 8: Bài tập 4</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 4:</p>
+                    <div id="quiz-4-options" class="mb-4">
+                        <input type="radio" name="quiz4" id="q4o1" value="A" class="option-input"><label for="q4o1" class="option-label">A. tomb<u>s</u></label>
+                        <input type="radio" name="quiz4" id="q4o2" value="B" class="option-input"><label for="q4o2" class="option-label">B. lamp<u>s</u></label>
+                        <input type="radio" name="quiz4" id="q4o3" value="C" class="option-input"><label for="q4o3" class="option-label">C. break<u>s</u></label>
+                        <input type="radio" name="quiz4" id="q4o4" value="D" class="option-input"><label for="q4o4" class="option-label">D. invite<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="4" data-answer="A">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-4"></div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Bài tập 5 -->
+            <div id="slide-8" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 9: Bài tập 5</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 5:</p>
+                    <div id="quiz-5-options" class="mb-4">
+                        <input type="radio" name="quiz5" id="q5o1" value="A" class="option-input"><label for="q5o1" class="option-label">A. book<u>s</u></label>
+                        <input type="radio" name="quiz5" id="q5o2" value="B" class="option-input"><label for="q5o2" class="option-label">B. floor<u>s</u></label>
+                        <input type="radio" name="quiz5" id="q5o3" value="C" class="option-input"><label for="q5o3" class="option-label">C. comb<u>s</u></label>
+                        <input type="radio" name="quiz5" id="q5o4" value="D" class="option-input"><label for="q5o4" class="option-label">D. drum<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="5" data-answer="A">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-5"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 10: Bài tập 6 -->
+            <div id="slide-9" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 10: Bài tập 6</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 6:</p>
+                    <div id="quiz-6-options" class="mb-4">
+                        <input type="radio" name="quiz6" id="q6o1" value="A" class="option-input"><label for="q6o1" class="option-label">A. carrie<u>s</u></label>
+                        <input type="radio" name="quiz6" id="q6o2" value="B" class="option-input"><label for="q6o2" class="option-label">B. whistl<u>es</u></label>
+                        <input type="radio" name="quiz6" id="q6o3" value="C" class="option-input"><label for="q6o3" class="option-label">C. assure<u>s</u></label>
+                        <input type="radio" name="quiz6" id="q6o4" value="D" class="option-input"><label for="q6o4" class="option-label">D. costume<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="6" data-answer="A">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-6"></div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Bài tập 7 -->
+            <div id="slide-10" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 11: Bài tập 7</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 7:</p>
+                    <div id="quiz-7-options" class="mb-4">
+                        <input type="radio" name="quiz7" id="q7o1" value="A" class="option-input"><label for="q7o1" class="option-label">A. offer<u>s</u></label>
+                        <input type="radio" name="quiz7" id="q7o2" value="B" class="option-input"><label for="q7o2" class="option-label">B. mount<u>s</u></label>
+                        <input type="radio" name="quiz7" id="q7o3" value="C" class="option-input"><label for="q7o3" class="option-label">C. pollen<u>s</u></label>
+                        <input type="radio" name="quiz7" id="q7o4" value="D" class="option-input"><label for="q7o4" class="option-label">D. word<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="7" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-7"></div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Bài tập 8 -->
+            <div id="slide-11" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 12: Bài tập 8</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 8:</p>
+                    <div id="quiz-8-options" class="mb-4">
+                        <input type="radio" name="quiz8" id="q8o1" value="A" class="option-input"><label for="q8o1" class="option-label">A. mile<u>s</u></label>
+                        <input type="radio" name="quiz8" id="q8o2" value="B" class="option-input"><label for="q8o2" class="option-label">B. word<u>s</u></label>
+                        <input type="radio" name="quiz8" id="q8o3" value="C" class="option-input"><label for="q8o3" class="option-label">C. accident<u>s</u></label>
+                        <input type="radio" name="quiz8" id="q8o4" value="D" class="option-input"><label for="q8o4" class="option-label">D. name<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="8" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-8"></div>
+                </div>
+            </div>
+
+            <!-- Slide 13: Bài tập 9 -->
+            <div id="slide-12" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 13: Bài tập 9</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 9:</p>
+                    <div id="quiz-9-options" class="mb-4">
+                        <input type="radio" name="quiz9" id="q9o1" value="A" class="option-input"><label for="q9o1" class="option-label">A. sport<u>s</u></label>
+                        <input type="radio" name="quiz9" id="q9o2" value="B" class="option-input"><label for="q9o2" class="option-label">B. household<u>s</u></label>
+                        <input type="radio" name="quiz9" id="q9o3" value="C" class="option-input"><label for="q9o3" class="option-label">C. mind<u>s</u></label>
+                        <input type="radio" name="quiz9" id="q9o4" value="D" class="option-input"><label for="q9o4" class="option-label">D. play<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="9" data-answer="A">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-9"></div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Bài tập 10 -->
+            <div id="slide-13" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 14: Bài tập 10</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 10:</p>
+                    <div id="quiz-10-options" class="mb-4">
+                        <input type="radio" name="quiz10" id="q10o1" value="A" class="option-input"><label for="q10o1" class="option-label">A. pool<u>s</u></label>
+                        <input type="radio" name="quiz10" id="q10o2" value="B" class="option-input"><label for="q10o2" class="option-label">B. truck<u>s</u></label>
+                        <input type="radio" name="quiz10" id="q10o3" value="C" class="option-input"><label for="q10o3" class="option-label">C. umbrella<u>s</u></label>
+                        <input type="radio" name="quiz10" id="q10o4" value="D" class="option-input"><label for="q10o4" class="option-label">D. worker<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="10" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-10"></div>
+                </div>
+            </div>
+
+            <!-- Slide 15: Bài tập 11 -->
+            <div id="slide-14" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 15: Bài tập 11</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 11:</p>
+                    <div id="quiz-11-options" class="mb-4">
+                        <input type="radio" name="quiz11" id="q11o1" value="A" class="option-input"><label for="q11o1" class="option-label">A. hour<u>s</u></label>
+                        <input type="radio" name="quiz11" id="q11o2" value="B" class="option-input"><label for="q11o2" class="option-label">B. father<u>s</u></label>
+                        <input type="radio" name="quiz11" id="q11o3" value="C" class="option-input"><label for="q11o3" class="option-label">C. dream<u>s</u></label>
+                        <input type="radio" name="quiz11" id="q11o4" value="D" class="option-input"><label for="q11o4" class="option-label">D. think<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="11" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-11"></div>
+                </div>
+            </div>
+
+            <!-- Slide 16: Bài tập 12 -->
+            <div id="slide-15" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 16: Bài tập 12</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 12:</p>
+                    <div id="quiz-12-options" class="mb-4">
+                        <input type="radio" name="quiz12" id="q12o1" value="A" class="option-input"><label for="q12o1" class="option-label">A. bed<u>s</u></label>
+                        <input type="radio" name="quiz12" id="q12o2" value="B" class="option-input"><label for="q12o2" class="option-label">B. door<u>s</u></label>
+                        <input type="radio" name="quiz12" id="q12o3" value="C" class="option-input"><label for="q12o3" class="option-label">C. play<u>s</u></label>
+                        <input type="radio" name="quiz12" id="q12o4" value="D" class="option-input"><label for="q12o4" class="option-label">D. student<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="12" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-12"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 17: Bài tập 13 -->
+            <div id="slide-16" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 17: Bài tập 13</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 13:</p>
+                    <div id="quiz-13-options" class="mb-4">
+                        <input type="radio" name="quiz13" id="q13o1" value="A" class="option-input"><label for="q13o1" class="option-label">A. arm<u>s</u></label>
+                        <input type="radio" name="quiz13" id="q13o2" value="B" class="option-input"><label for="q13o2" class="option-label">B. suit<u>s</u></label>
+                        <input type="radio" name="quiz13" id="q13o3" value="C" class="option-input"><label for="q13o3" class="option-label">C. chair<u>s</u></label>
+                        <input type="radio" name="quiz13" id="q13o4" value="D" class="option-input"><label for="q13o4" class="option-label">D. board<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="13" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-13"></div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Bài tập 14 -->
+            <div id="slide-17" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 18: Bài tập 14</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 14:</p>
+                    <div id="quiz-14-options" class="mb-4">
+                        <input type="radio" name="quiz14" id="q14o1" value="A" class="option-input"><label for="q14o1" class="option-label">A. box<u>es</u></label>
+                        <input type="radio" name="quiz14" id="q14o2" value="B" class="option-input"><label for="q14o2" class="option-label">B. class<u>es</u></label>
+                        <input type="radio" name="quiz14" id="q14o3" value="C" class="option-input"><label for="q14o3" class="option-label">C. potato<u>es</u></label>
+                        <input type="radio" name="quiz14" id="q14o4" value="D" class="option-input"><label for="q14o4" class="option-label">D. finish<u>es</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="14" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-14"></div>
+                </div>
+            </div>
+
+            <!-- Slide 19: Bài tập 15 -->
+            <div id="slide-18" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 19: Bài tập 15</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 15:</p>
+                    <div id="quiz-15-options" class="mb-4">
+                        <input type="radio" name="quiz15" id="q15o1" value="A" class="option-input"><label for="q15o1" class="option-label">A. relieve<u>s</u></label>
+                        <input type="radio" name="quiz15" id="q15o2" value="B" class="option-input"><label for="q15o2" class="option-label">B. invent<u>s</u></label>
+                        <input type="radio" name="quiz15" id="q15o3" value="C" class="option-input"><label for="q15o3" class="option-label">C. buy<u>s</u></label>
+                        <input type="radio" name="quiz15" id="q15o4" value="D" class="option-input"><label for="q15o4" class="option-label">D. deal<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="15" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-15"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 20: Bài tập 16 -->
+            <div id="slide-19" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 20: Bài tập 16</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 16:</p>
+                    <div id="quiz-16-options" class="mb-4">
+                        <input type="radio" name="quiz16" id="q16o1" value="A" class="option-input"><label for="q16o1" class="option-label">A. dream<u>s</u></label>
+                        <input type="radio" name="quiz16" id="q16o2" value="B" class="option-input"><label for="q16o2" class="option-label">B. heal<u>s</u></label>
+                        <input type="radio" name="quiz16" id="q16o3" value="C" class="option-input"><label for="q16o3" class="option-label">C. kill<u>s</u></label>
+                        <input type="radio" name="quiz16" id="q16o4" value="D" class="option-input"><label for="q16o4" class="option-label">D. task<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="16" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-16"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 21: Bài tập 17 -->
+            <div id="slide-20" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 21: Bài tập 17</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 17:</p>
+                    <div id="quiz-17-options" class="mb-4">
+                        <input type="radio" name="quiz17" id="q17o1" value="A" class="option-input"><label for="q17o1" class="option-label">A. resource<u>s</u></label>
+                        <input type="radio" name="quiz17" id="q17o2" value="B" class="option-input"><label for="q17o2" class="option-label">B. stage<u>s</u></label>
+                        <input type="radio" name="quiz17" id="q17o3" value="C" class="option-input"><label for="q17o3" class="option-label">C. preserve<u>s</u></label>
+                        <input type="radio" name="quiz17" id="q17o4" value="D" class="option-input"><label for="q17o4" class="option-label">D. focu<u>ses</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="17" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-17"></div>
+                </div>
+            </div>
+
+            <!-- Slide 22: Bài tập 18 -->
+            <div id="slide-21" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 22: Bài tập 18</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 18:</p>
+                    <div id="quiz-18-options" class="mb-4">
+                        <input type="radio" name="quiz18" id="q18o1" value="A" class="option-input"><label for="q18o1" class="option-label">A. offer<u>s</u></label>
+                        <input type="radio" name="quiz18" id="q18o2" value="B" class="option-input"><label for="q18o2" class="option-label">B. mount<u>s</u></label>
+                        <input type="radio" name="quiz18" id="q18o3" value="C" class="option-input"><label for="q18o3" class="option-label">C. pollen<u>s</u></label>
+                        <input type="radio" name="quiz18" id="q18o4" value="D" class="option-input"><label for="q18o4" class="option-label">D. word<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="18" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-18"></div>
+                </div>
+            </div>
+
+            <!-- Slide 23: Bài tập 19 -->
+            <div id="slide-22" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 23: Bài tập 19</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 19:</p>
+                    <div id="quiz-19-options" class="mb-4">
+                        <input type="radio" name="quiz19" id="q19o1" value="A" class="option-input"><label for="q19o1" class="option-label">A. mile<u>s</u></label>
+                        <input type="radio" name="quiz19" id="q19o2" value="B" class="option-input"><label for="q19o2" class="option-label">B. word<u>s</u></label>
+                        <input type="radio" name="quiz19" id="q19o3" value="C" class="option-input"><label for="q19o3" class="option-label">C. accident<u>s</u></label>
+                        <input type="radio" name="quiz19" id="q19o4" value="D" class="option-input"><label for="q19o4" class="option-label">D. name<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="19" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-19"></div>
+                </div>
+            </div>
+
+            <!-- Slide 24: Bài tập 20 -->
+            <div id="slide-23" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 24: Bài tập 20</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 20:</p>
+                    <div id="quiz-20-options" class="mb-4">
+                        <input type="radio" name="quiz20" id="q20o1" value="A" class="option-input"><label for="q20o1" class="option-label">A. sport<u>s</u></label>
+                        <input type="radio" name="quiz20" id="q20o2" value="B" class="option-input"><label for="q20o2" class="option-label">B. household<u>s</u></label>
+                        <input type="radio" name="quiz20" id="q20o3" value="C" class="option-input"><label for="q20o3" class="option-label">C. mind<u>s</u></label>
+                        <input type="radio" name="quiz20" id="q20o4" value="D" class="option-input"><label for="q20o4" class="option-label">D. play<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="20" data-answer="A">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-20"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 25: Bài tập 21 -->
+            <div id="slide-24" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 25: Bài tập 21</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 21:</p>
+                    <div id="quiz-21-options" class="mb-4">
+                        <input type="radio" name="quiz21" id="q21o1" value="A" class="option-input"><label for="q21o1" class="option-label">A. pool<u>s</u></label>
+                        <input type="radio" name="quiz21" id="q21o2" value="B" class="option-input"><label for="q21o2" class="option-label">B. truck<u>s</u></label>
+                        <input type="radio" name="quiz21" id="q21o3" value="C" class="option-input"><label for="q21o3" class="option-label">C. umbrella<u>s</u></label>
+                        <input type="radio" name="quiz21" id="q21o4" value="D" class="option-input"><label for="q21o4" class="option-label">D. worker<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="21" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-21"></div>
+                </div>
+            </div>
+
+            <!-- Slide 26: Bài tập 22 -->
+            <div id="slide-25" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 26: Bài tập 22</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 22:</p>
+                    <div id="quiz-22-options" class="mb-4">
+                        <input type="radio" name="quiz22" id="q22o1" value="A" class="option-input"><label for="q22o1" class="option-label">A. houses</label>
+                        <input type="radio" name="quiz22" id="q22o2" value="B" class="option-input"><label for="q22o2" class="option-label">B. series</label>
+                        <input type="radio" name="quiz22" id="q22o3" value="C" class="option-input"><label for="q22o3" class="option-label">C. matches</label>
+                        <input type="radio" name="quiz22" id="q22o4" value="D" class="option-input"><label for="q22o4" class="option-label">D. wives</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="22" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-22"></div>
+                </div>
+            </div>
+
+            <!-- Slide 27: Bài tập 23 -->
+            <div id="slide-26" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 27: Bài tập 23</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 23:</p>
+                    <div id="quiz-23-options" class="mb-4">
+                        <input type="radio" name="quiz23" id="q23o1" value="A" class="option-input"><label for="q23o1" class="option-label">A. barrack<u>s</u></label>
+                        <input type="radio" name="quiz23" id="q23o2" value="B" class="option-input"><label for="q23o2" class="option-label">B. serie<u>s</u></label>
+                        <input type="radio" name="quiz23" id="q23o3" value="C" class="option-input"><label for="q23o3" class="option-label">C. mean<u>s</u></label>
+                        <input type="radio" name="quiz23" id="q23o4" value="D" class="option-input"><label for="q23o4" class="option-label">D. headquarter<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="23" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-23"></div>
+                </div>
+            </div>
+
+            <!-- Slide 28: Bài tập 24 -->
+            <div id="slide-27" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 28: Bài tập 24</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 24:</p>
+                    <div id="quiz-24-options" class="mb-4">
+                        <input type="radio" name="quiz24" id="q24o1" value="A" class="option-input"><label for="q24o1" class="option-label">A. crossroad<u>s</u></label>
+                        <input type="radio" name="quiz24" id="q24o2" value="B" class="option-input"><label for="q24o2" class="option-label">B. specie<u>s</u></label>
+                        <input type="radio" name="quiz24" id="q24o3" value="C" class="option-input"><label for="q24o3" class="option-label">C. work<u>s</u></label>
+                        <input type="radio" name="quiz24" id="q24o4" value="D" class="option-input"><label for="q2o4" class="option-label">D. mosquit<u>oes</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="24" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-24"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 29: Bài tập 25 -->
+            <div id="slide-28" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 29: Bài tập 25</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 25:</p>
+                    <div id="quiz-25-options" class="mb-4">
+                        <input type="radio" name="quiz25" id="q25o1" value="A" class="option-input"><label for="q25o1" class="option-label">A. play<u>s</u></label>
+                        <input type="radio" name="quiz25" id="q25o2" value="B" class="option-input"><label for="q25o2" class="option-label">B. mind<u>s</u></label>
+                        <input type="radio" name="quiz25" id="q25o3" value="C" class="option-input"><label for="q25o3" class="option-label">C. trucks</label>
+                        <input type="radio" name="quiz25" id="q25o4" value="D" class="option-input"><label for="q25o4" class="option-label">D. pools</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="25" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-25"></div>
+                </div>
+            </div>
+
+            <!-- Slide 30: Bài tập 26 -->
+            <div id="slide-29" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 30: Bài tập 26</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 26:</p>
+                    <div id="quiz-26-options" class="mb-4">
+                        <input type="radio" name="quiz26" id="q26o1" value="A" class="option-input"><label for="q26o1" class="option-label">A. pools</label>
+                        <input type="radio" name="quiz26" id="q26o2" value="B" class="option-input"><label for="q26o2" class="option-label">B. tracks</label>
+                        <input type="radio" name="quiz26" id="q26o3" value="C" class="option-input"><label for="q26o3" class="option-label">C. umbrellas</label>
+                        <input type="radio" name="quiz26" id="q26o4" value="D" class="option-input"><label for="q26o4" class="option-label">D. workers</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="26" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-26"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 31: Bài tập 27 -->
+            <div id="slide-30" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 31: Bài tập 27</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 27:</p>
+                    <div id="quiz-27-options" class="mb-4">
+                        <input type="radio" name="quiz27" id="q27o1" value="A" class="option-input"><label for="q27o1" class="option-label">A. houses</label>
+                        <input type="radio" name="quiz27" id="q27o2" value="B" class="option-input"><label for="q27o2" class="option-label">B. series</label>
+                        <input type="radio" name="quiz27" id="q27o3" value="C" class="option-input"><label for="q27o3" class="option-label">C. matches</label>
+                        <input type="radio" name="quiz27" id="q27o4" value="D" class="option-input"><label for="q27o4" class="option-label">D. wives</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="27" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-27"></div>
+                </div>
+            </div>
+            
+            <!-- Slide 32: Bài tập 28 -->
+            <div id="slide-31" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 32: Bài tập 28</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 28:</p>
+                    <div id="quiz-28-options" class="mb-4">
+                        <input type="radio" name="quiz28" id="q28o1" value="A" class="option-input"><label for="q28o1" class="option-label">A. barrack<u>s</u></label>
+                        <input type="radio" name="quiz28" id="q28o2" value="B" class="option-input"><label for="q28o2" class="option-label">B. serie<u>s</u></label>
+                        <input type="radio" name="quiz28" id="q28o3" value="C" class="option-input"><label for="q28o3" class="option-label">C. mean<u>s</u></label>
+                        <input type="radio" name="quiz28" id="q28o4" value="D" class="option-input"><label for="q28o4" class="option-label">D. headquarter<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="28" data-answer="D">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-28"></div>
+                </div>
+            </div>
+
+            <!-- Slide 33: Bài tập 29 -->
+            <div id="slide-32" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 33: Bài tập 29</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 29:</p>
+                    <div id="quiz-29-options" class="mb-4">
+                        <input type="radio" name="quiz29" id="q29o1" value="A" class="option-input"><label for="q29o1" class="option-label">A. crossroad<u>s</u></label>
+                        <input type="radio" name="quiz29" id="q29o2" value="B" class="option-input"><label for="q29o2" class="option-label">B. specie<u>s</u></label>
+                        <input type="radio" name="quiz29" id="q29o3" value="C" class="option-input"><label for="q29o3" class="option-label">C. work<u>s</u></label>
+                        <input type="radio" name="quiz29" id="q29o4" value="D" class="option-input"><label for="q29o4" class="option-label">D. mosquit<u>oes</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="29" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-29"></div>
+                </div>
+            </div>
+
+            <!-- Slide 34: Bài tập 30 -->
+            <div id="slide-33" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 34: Bài tập 30</h2>
+                <p class="slide-content font-bold text-blue-800">Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại.</p>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi 30:</p>
+                    <div id="quiz-30-options" class="mb-4">
+                        <input type="radio" name="quiz30" id="q30o1" value="A" class="option-input"><label for="q30o1" class="option-label">A. play<u>s</u></label>
+                        <input type="radio" name="quiz30" id="q30o2" value="B" class="option-input"><label for="q30o2" class="option-label">B. mind<u>s</u></label>
+                        <input type="radio" name="quiz30" id="q30o3" value="C" class="option-input"><label for="q30o3" class="option-label">C. truck<u>s</u></label>
+                        <input type="radio" name="quiz30" id="q30o4" value="D" class="option-input"><label for="q30o4" class="option-label">D. pool<u>s</u></label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="30" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-30"></div>
+                </div>
+            </div>
+
+            <!-- Final Screen -->
+            <div id="final-screen" class="lesson-slide hidden">
+                <h2 class="slide-title">Hoàn Thành Bài Giảng!</h2>
+                <p class="final-message">🎉 Chúc mừng! Bạn đã hoàn thành 20 câu hỏi luyện tập Phát Âm.</p>
+                <button id="restart-lesson-button" class="button restart-button w-full mt-8">Luyện tập lại</button>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8">
+            <button id="prev-slide-button" class="button lesson-nav-button" disabled>Slide Trước</button>
+            <span id="slide-indicator" class="text-lg font-semibold text-gray-700">Slide 1 / 35</span>
+            <button id="next-slide-button" class="button lesson-nav-button">Slide Tiếp Theo</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.lesson-slide');
+        const prevButton = document.getElementById('prev-slide-button');
+        const nextButton = document.getElementById('next-slide-button');
+        const slideIndicator = document.getElementById('slide-indicator');
+        const restartLessonButton = document.getElementById('restart-lesson-button');
+        const totalLessonSlides = slides.length - 1;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.add('hidden');
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                }
+            });
+
+            prevButton.disabled = (index === 0);
+            
+            if (index < totalLessonSlides) {
+                nextButton.classList.remove('hidden');
+            } else {
+                nextButton.classList.add('hidden');
+            }
+
+            if (index < totalLessonSlides) {
+                slideIndicator.textContent = `Slide ${index + 1} / ${totalLessonSlides}`;
+            } else {
+                slideIndicator.textContent = `Hoàn thành!`;
+            }
+        }
+
+        prevButton.addEventListener('click', () => {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentSlideIndex < totalLessonSlides) {
+                currentSlideIndex++;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        restartLessonButton.addEventListener('click', () => {
+            currentSlideIndex = 0;
+            showSlide(currentSlideIndex);
+            document.querySelectorAll('.interactive-section input').forEach(input => {
+                input.disabled = false;
+                input.checked = false;
+            });
+            document.querySelectorAll('.feedback-message').forEach(feedback => {
+                feedback.classList.add('hidden');
+                feedback.textContent = '';
+                feedback.classList.remove('feedback-correct', 'feedback-incorrect');
+            });
+            document.querySelectorAll('.quiz-check-button').forEach(button => {
+                button.disabled = true;
+                button.classList.remove('hidden');
+            });
+        });
+
+        document.querySelectorAll('.quiz-check-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const quizId = e.target.dataset.quizId;
+                const correctAnswer = e.target.dataset.answer;
+                const feedbackDiv = document.getElementById(`feedback-${quizId}`);
+                const selectedOption = document.querySelector(`input[name="quiz${quizId}"]:checked`);
+                
+                feedbackDiv.classList.remove('hidden', 'feedback-correct', 'feedback-incorrect');
+                
+                if (selectedOption && selectedOption.value === correctAnswer) {
+                    feedbackDiv.classList.add('feedback-correct');
+                    feedbackDiv.textContent = 'Chính xác! 🎉';
+                    
+                    e.target.disabled = true;
+                    setTimeout(() => {
+                        currentSlideIndex++;
+                        showSlide(currentSlideIndex);
+                    }, 1500);
+                } else {
+                    feedbackDiv.classList.add('feedback-incorrect');
+                    feedbackDiv.textContent = 'Chưa đúng, hãy thử lại!';
+                }
+            });
+        });
+
+        document.querySelectorAll('.interactive-section input[type="radio"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const quizId = e.target.name.replace('quiz', '');
+                const checkButton = document.querySelector(`.quiz-check-button[data-quiz-id="${quizId}"]`);
+                if (checkButton) {
+                    checkButton.disabled = false;
+                }
+            });
+        });
+
+        document.querySelectorAll('.quiz-check-button').forEach(button => {
+            button.disabled = true;
+        });
+
+        showSlide(currentSlideIndex);
+    </script>
+</body>
+</html>
